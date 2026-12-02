@@ -1,5 +1,5 @@
 {
-  "base_url": "https://github.com/astockwell25/baseball/releases/download/data-v1",
+  "base_url": "https://github.com/aristockwell/baseball/releases/download/data-v1",
   "files": [
     {
       "path": "data/database/baseball.duckdb",
