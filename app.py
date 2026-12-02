@@ -48,11 +48,11 @@ with st.spinner("Preparing baseball databases…"):
 if "_web_index_temp" not in st.session_state:
     st.session_state["_web_index_temp"] = tempfile.TemporaryDirectory(prefix="bsl-index-")
     if ORI_DRI_INDEX_DIR.exists():
-    _ = shutil.copytree(
-        ORI_DRI_INDEX_DIR,
-        st.session_state["_web_index_temp"].name,
-        dirs_exist_ok=True
-    )
+        _ = shutil.copytree(
+            ORI_DRI_INDEX_DIR,
+            st.session_state["_web_index_temp"].name,
+            dirs_exist_ok=True
+        )
 ORI_DRI_INDEX_DIR = Path(st.session_state["_web_index_temp"].name)
 st.info((ROOT / "DATA_NOTICE.txt").read_text())
 st.caption("Independent MLB-only public edition. MiLB features are unavailable. Custom statistics are saved for this browser session only.")
