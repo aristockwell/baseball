@@ -1,0 +1,17 @@
+{
+  "base_url": "https://github.com/astockwell25/baseball/releases/download/data-v1",
+  "files": [
+    {
+      "path": "data/database/baseball.duckdb",
+      "asset": "baseball.duckdb",
+      "size": 1665150976,
+      "sha256": "6ef23e88c3c17a3590d881d7ad702aca144859b8f04a70cbe66b0f742e688d79"
+    },
+    {
+      "path": "data/plays/plays.duckdb",
+      "asset": "plays.duckdb",
+      "size": 1490563072,
+      "sha256": "f4b27c143e61681f75dcfc250437bddd9d4fd1174c9919fc9368b82ef9f89d17"
+    }
+  ]
+}
