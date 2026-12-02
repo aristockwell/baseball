@@ -13,6 +13,8 @@ import copy
 import tempfile
 import shutil
 from web_bootstrap import ensure_data
+from signature_runtime import signature_resources
+# BSL_PUBLIC_SIGNATURE_LOW_MEMORY_V1
 
 import altair as alt
 import duckdb
@@ -2084,7 +2086,7 @@ with main_tabs[0]:
 
         if domain == "batting":
             return f"""
-                bg AS MATERIALIZED (
+                bg AS NOT MATERIALIZED (
                     SELECT
                         id, gid, team,
                         MIN(game_date) AS game_date,
@@ -2105,7 +2107,7 @@ with main_tabs[0]:
                     {where_selected}
                     GROUP BY id, gid, team
                 ),
-                enriched AS MATERIALIZED (
+                enriched AS NOT MATERIALIZED (
                     SELECT
                         b.*,
                         YEAR(b.game_date) AS season,
@@ -2153,7 +2155,7 @@ with main_tabs[0]:
 
         if domain == "pitching":
             return f"""
-                pg AS MATERIALIZED (
+                pg AS NOT MATERIALIZED (
                     SELECT
                         id, gid, team,
                         MIN(game_date) AS game_date,
@@ -2174,7 +2176,7 @@ with main_tabs[0]:
                     {where_selected}
                     GROUP BY id, gid, team
                 ),
-                enriched AS MATERIALIZED (
+                enriched AS NOT MATERIALIZED (
                     SELECT
                         p.*,
                         YEAR(p.game_date) AS season,
@@ -2212,7 +2214,7 @@ with main_tabs[0]:
             """
 
         return f"""
-            fg AS MATERIALIZED (
+            fg AS NOT MATERIALIZED (
                 SELECT
                     id, gid, team,
                     MIN(game_date) AS game_date,
@@ -2225,7 +2227,7 @@ with main_tabs[0]:
                 {where_selected}
                 GROUP BY id, gid, team
             ),
-            enriched AS MATERIALIZED (
+            enriched AS NOT MATERIALIZED (
                 SELECT
                     f.*,
                     YEAR(f.game_date) AS season,
@@ -2507,7 +2509,6 @@ with main_tabs[0]:
         measure_codes = list(measure_defs)
         measure_index = {code: i for i, code in enumerate(measure_codes)}
 
-        masks = {code: _sig_condition_mask(df, cond) for code, cond in conditions.items()}
         matrix = np.column_stack([
             _sig_measure_vector(df, domain, code) for code in measure_codes
         ]) if measure_codes else np.empty((len(df), 0))
@@ -2521,7 +2522,8 @@ with main_tabs[0]:
         # Work condition-by-condition. For each condition, all measures are summed
         # together in NumPy. This lets us generate tens of thousands of definitions
         # without asking DuckDB to evaluate tens of thousands of CASE expressions.
-        for cond_code, mask in masks.items():
+        for cond_code, condition in conditions.items():
+            mask = _sig_condition_mask(df, condition)
             if not mask.any():
                 continue
 
@@ -2566,10 +2568,7 @@ with main_tabs[0]:
         season_items.sort(key=lambda x: (x[0], x[2]), reverse=True)
         return career_items[:career_limit], season_items[:season_limit], len(candidates)
 
-    def _sig_league_matrix(domain, candidate_cols, by_season):
-        max_level = 5
-        lookup = {c["col"]: c for c in _sig_candidates(domain, max_level)}
-        candidates = [lookup[c] for c in candidate_cols if c in lookup]
+    def _sig_league_matrix(domain, candidates, by_season):
         if not candidates:
             return pd.DataFrame()
 
@@ -2598,10 +2597,7 @@ with main_tabs[0]:
         return con.execute(sql).fetchdf()
 
 
-    @st.cache_data(show_spinner=False)
-    def _sig_team_matrix(domain, candidate_cols):
-        lookup = {c["col"]: c for c in _sig_candidates(domain, 5)}
-        candidates = [lookup[c] for c in candidate_cols if c in lookup]
+    def _sig_team_matrix(domain, candidates):
         if not candidates:
             return pd.DataFrame()
 
@@ -3258,44 +3254,30 @@ with main_tabs[0]:
                 generated_count += generated
                 evaluated_count += len(career_short) + len(season_short)
 
-                if career_short:
-                    cols = tuple(x[1]["col"] for x in career_short)
-                    matrix = _sig_league_matrix(domain, cols, False)
-                    r, n = _sig_evaluate_matrix(
-                        matrix,
-                        pid,
-                        career_short,
-                        False,
-                        allow_cohorts,
-                        meta,
-                    )
+                # Preserve the same shortlists and ranking logic, but evaluate bounded batches.
+                batch_size = 16
+                for offset in range(0, len(career_short), batch_size):
+                    batch = career_short[offset:offset + batch_size]
+                    matrix = _sig_league_matrix(domain, [x[1] for x in batch], False)
+                    r, n = _sig_evaluate_matrix(matrix, pid, batch, False, allow_cohorts, meta)
                     level_records.extend(r)
                     level_near.extend(n)
-
-                    if allow_team:
-                        team_matrix = _sig_team_matrix(domain, cols)
-                        tr, tn = _sig_evaluate_team_matrix(
-                            team_matrix,
-                            pid,
-                            career_short,
-                            meta,
-                        )
-                        level_records.extend(tr)
-                        level_near.extend(tn)
-
-                if season_short:
-                    cols = tuple(x[1]["col"] for x in season_short)
-                    matrix = _sig_league_matrix(domain, cols, True)
-                    r, n = _sig_evaluate_matrix(
-                        matrix,
-                        pid,
-                        season_short,
-                        True,
-                        allow_cohorts,
-                        meta,
-                    )
+                    del matrix
+                if allow_team:
+                    for offset in range(0, len(career_short), batch_size):
+                        batch = career_short[offset:offset + batch_size]
+                        matrix = _sig_team_matrix(domain, [x[1] for x in batch])
+                        r, n = _sig_evaluate_team_matrix(matrix, pid, batch, meta)
+                        level_records.extend(r)
+                        level_near.extend(n)
+                        del matrix
+                for offset in range(0, len(season_short), batch_size):
+                    batch = season_short[offset:offset + batch_size]
+                    matrix = _sig_league_matrix(domain, [x[1] for x in batch], True)
+                    r, n = _sig_evaluate_matrix(matrix, pid, batch, True, allow_cohorts, meta)
                     level_records.extend(r)
                     level_near.extend(n)
+                    del matrix
 
             return level_records, level_near
 
@@ -3386,7 +3368,7 @@ with main_tabs[0]:
         st.caption(
             "Simplicity-first search: plain stats are checked first, then exactly one "
             "qualification, then two, and so on through five. A more complicated "
-            "record can never outrank a valid simpler one. Opponents and stadiums "
+            "record can never outrank a valid simpler one. Public searches run in small batches and may take longer. Opponents and stadiums "
             "are never used just to manufacture a record."
         )
 
@@ -3480,13 +3462,18 @@ with main_tabs[0]:
                 "Checking plain records first, then one qualification, then two, "
                 "and expanding only when every simpler layer fails…"
             ):
-                records, near, generated_count, evaluated_count = find_signature_stats(
-                    pid,
-                    max_level=max_level,
-                    allow_team=allow_team,
-                    allow_cohorts=allow_cohorts,
-                    include_fielding=include_fielding,
-                )
+                try:
+                    with signature_resources(con):
+                        records, near, generated_count, evaluated_count = find_signature_stats(
+                            pid,
+                            max_level=max_level,
+                            allow_team=allow_team,
+                            allow_cohorts=allow_cohorts,
+                            include_fielding=include_fielding,
+                        )
+                except Exception as exc:
+                    st.error(f"Signature search could not finish: {exc}")
+                    return
 
             st.session_state["signature_result_v24"] = {
                 "pid": pid,
