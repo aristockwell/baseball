@@ -54,17 +54,156 @@ if "_web_index_temp" not in st.session_state:
             dirs_exist_ok=True
         )
 ORI_DRI_INDEX_DIR = Path(st.session_state["_web_index_temp"].name)
-st.info((ROOT / "DATA_NOTICE.txt").read_text())
-st.caption("Independent MLB-only public edition. MiLB features are unavailable. Custom statistics are saved for this browser session only.")
+# Public navigation
+st.markdown("""
+<style>
+.block-container {max-width: 1440px; padding-top: 4.75rem; padding-bottom: 3rem;}
+[data-testid="stAppViewContainer"] {background: #f4f1eb; color: #253343;}
+[data-testid="stHeader"] {background: #f4f1eb;}
+[data-testid="stSidebar"] {background: #e9e5dd;}
+[data-testid="stMainBlockContainer"] h1 {color: #23384e; font-weight: 750;}
+[data-testid="stMainBlockContainer"] h2, [data-testid="stMainBlockContainer"] h3 {color: #23384e;}
+[data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-bsl_home_"]) {background: #fffdf9;}
+[class*="st-key-bsl_home_"] button {
+  position: relative; min-height: 142px; height: auto; background: #fffdf9; color: #23384e;
+  border: 1px solid #d7d6ce; text-align: center; justify-content: center;
+  align-items: center; padding: 18px 56px; gap: 0;
+  white-space: normal !important; overflow: visible;
+}
+[class*="st-key-bsl_home_"] button [data-testid="stMarkdownContainer"] {
+  display: block !important; width: 100%; min-width: 0; text-align: center;
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+}
+[class*="st-key-bsl_home_"] button [data-testid="stMarkdownContainer"] p {
+  display: block !important; width: 100%; text-align:center; line-height:1.45;
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+  margin: 0; font-weight: 400; font-size: .88rem; color: #53606a;
+}
+[class*="st-key-bsl_home_"] button [data-testid="stMarkdownContainer"] strong {
+  display: block; font-size: 1.08rem; color: #23384e; margin-bottom: 4px; font-weight: 650;
+}
+[class*="st-key-bsl_home_"] button > div {
+  min-width: 0; max-width: 100%; width:100%; overflow: visible !important;
+  white-space: normal !important; text-overflow: clip !important;
+  display: flex; flex-direction: column; align-items: center; justify-content:center; gap: 0;
+}
+[class*="st-key-bsl_home_"] button span[data-testid="stIconMaterial"],
+[class*="st-key-bsl_home_"] button [data-testid="stIconMaterial"] {
+  position:absolute; left:20px; top:50%; transform:translateY(-50%);
+  color:#466653; font-size:28px; flex-shrink:0;
+}
+[class*="st-key-bsl_home_"] button:hover {background: #e7edf1; border-color: #627d94; color: #23384e;}
+@media (max-width: 640px) {
+  [class*="st-key-bsl_home_"] button {padding:16px 44px;}
+  [class*="st-key-bsl_home_"] button [data-testid="stIconMaterial"] {left:12px; font-size:24px;}
+}
+/* Center the text against the complete button, not the icon's flex row. */
+[class*="st-key-bsl_home_"] button {display:block !important; position:relative; box-sizing:border-box; padding:18px 0 !important;}
+[class*="st-key-bsl_home_"] button > div {display:block !important; position:static !important; width:100% !important; padding:0 !important; margin:0 !important;}
+[class*="st-key-bsl_home_"] button [data-testid="stMarkdownContainer"] {
+  position:absolute !important; left:50% !important; top:50% !important;
+  transform:translate(-50%,-50%) !important; width:calc(100% - 112px) !important;
+  margin:0 !important; padding:0 !important; box-sizing:border-box;
+}
+[class*="st-key-bsl_home_"] button [data-testid="stIconMaterial"] {
+  position:absolute !important; left:20px !important; top:50% !important;
+  transform:translateY(-50%) !important; margin:0 !important;
+}
+@media (max-width:640px) {
+  [class*="st-key-bsl_home_"] button [data-testid="stMarkdownContainer"] {width:calc(100% - 88px) !important;}
+  [class*="st-key-bsl_home_"] button [data-testid="stIconMaterial"] {left:12px !important;}
+}
+[class*="st-key-bsl_return_home"] {margin-top: 0; margin-bottom: .25rem;}
+[data-testid="stDataFrame"] {background: #fffdf9;}
 
-st.title("⚾ Baseball Stat Lab")
-st.caption("Build, invent, and test statistics across your local Retrosheet batting, pitching, fielding, team, game, and player data")
-st.caption("Version: BaseballStatLab v6.6.2 — Position-Neutral Fielding + Pitching Balance")
+h1, h2, h3 {letter-spacing: -0.025em;}
+[data-testid="stMainBlockContainer"] h1 {font-family: Georgia, serif; font-size: 2.5rem;}
+[data-testid="stMainBlockContainer"] h2 {font-size: 1.55rem;}
+[data-testid="stMainBlockContainer"] h3 {font-size: 1.2rem;}
+.bsl-card {display:flex; flex-direction:column; gap:12px; min-height:150px; padding:20px; background:#fffdf9; border:1px solid #d7d6ce; border-radius:8px; color:#23384e !important; text-decoration:none !important; transition:background .15s,border-color .15s; height:100%;}
+.bsl-card:hover {background:#e9eee8; border-color:#466653; text-decoration:none !important;}
+.bsl-card svg {width:30px;height:30px;stroke:#466653;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.bsl-card strong {font-size:1.04rem;}
+.bsl-card span {color:#53606a;font-size:.88rem;line-height:1.45;}
+.bsl-footer {font-size:.85rem;color:#53606a;padding:18px 0;border-top:1px solid #d7d6ce;margin-top:32px;}
+.bsl-footer a {color:#466653;}
+
+[data-testid="stSidebar"] {border-right: 1px solid rgba(120,135,155,.2);}
+[data-testid="stSidebar"] [role="radiogroup"] {gap: .25rem;}
+[data-testid="stButton"] button {border-radius: 8px; font-weight: 600;}
+[data-testid="stDataFrame"] {border-radius: 8px; overflow: hidden;}
+[data-testid="stMetric"] {padding: .75rem; border: 1px solid rgba(120,135,155,.24); border-radius: 8px;}
+</style>
+""", unsafe_allow_html=True)
+
+TOOLS = [
+    ("Stat Search", "search", "Search MLB player statistics and leaderboards."),
+    ("Game Explorer", "calendar_month", "Explore historical games and box scores."),
+    ("Custom Statistics", "calculate", "Create and save statistical formulas."),
+    ("ORI / DRI Leaderboards", "leaderboard", "Original metrics measuring player contributions to scoring and run prevention."),
+    ("Stat Comparison", "scatter_plot", "Compare statistics across players and seasons."),
+    ("Career Longevity Predictor", "timeline", "Analyze predictors of career length."),
+    ("Automated Predictor", "functions", "Find statistical predictors of player performance."),
+    ("Statistical Discovery", "query_stats", "Identify relationships between statistics."),
+    ("Signature Stat Generator", "emoji_events", "Find distinctive MLB player records."),
+    ("Baseball Games", "sports_baseball", "Play baseball trivia and statistical games."),
+]
+PAGE_OPTIONS = ["Home"] + [name for name, _, _ in TOOLS] + ["About"]
+PAGE_SLUGS = {name: re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") for name in PAGE_OPTIONS}
+SLUG_PAGES = {slug: name for name, slug in PAGE_SLUGS.items()}
+SLUG_PAGES["data-methodology"] = "About"
+requested_page = SLUG_PAGES.get(st.query_params.get("tool", "home"), "Home")
+if st.session_state.get("bsl_page") not in PAGE_OPTIONS or st.session_state.get("_bsl_url_page") != requested_page:
+    st.session_state["bsl_page"] = requested_page
+    st.session_state["_bsl_url_page"] = requested_page
+
+def _bsl_navigate(page):
+    st.session_state["bsl_page"] = page
+    st.session_state["_bsl_url_page"] = page
+    st.query_params["tool"] = PAGE_SLUGS[page]
+    if "game" in st.query_params:
+        del st.query_params["game"]
+
+def _bsl_sidebar_change():
+    _bsl_navigate(st.session_state["bsl_page"])
+
+# Save stat search widget state when navigating to another page.
+def _bsl_preserve_search():
+    for key in list(st.session_state.keys()):
+        if key.startswith("bsl_search_") and key not in {"bsl_search_go", "bsl_search_download", "bsl_search_result"}:
+            st.session_state[key] = st.session_state[key]
+
+_bsl_preserve_search()
+with st.sidebar:
+    st.markdown("### BaseballStatLab")
+    page = st.radio("Navigation", PAGE_OPTIONS, key="bsl_page", label_visibility="collapsed", on_change=_bsl_sidebar_change)
+    st.divider()
+    st.caption("MLB statistics • Retrosheet")
 
 
-main_tabs = st.tabs(["📊 Analytics", "🎮 Games"])
+if page == "Home":
+    st.title("BaseballStatLab")
+    st.caption("MLB statistics, historical research and predictive analytics")
+    for heading, group in [("Explore Baseball", TOOLS[:2]), ("Statistical Research", TOOLS[2:8]), ("More Baseball", TOOLS[8:])]:
+        st.markdown(f"### {heading}")
+        for start in range(0, len(group), 3):
+            batch = group[start:start + 3]
+            cols = st.columns(3 if len(group) > 2 else 2)
+            for col, (name, icon, description) in zip(cols, batch):
+                with col:
+                    st.button(
+                        f"**{name}**  \n{description}", icon=f":material/{icon}:",
+                        key=f"bsl_home_{name}", use_container_width=True,
+                        on_click=_bsl_navigate, args=(name,),
+                    )
+else:
+    with st.container():
+        st.button("← Home", key="bsl_return_home", on_click=_bsl_navigate, args=("Home",))
+        if page not in {"Baseball Games", "About"}:
+            st.title(page)
 
-with main_tabs[0]:
+# Definitions and shared data are available for every page.
+if True:
     if not DB_PATH.exists():
         st.error(
             "Could not find data/database/baseball.duckdb. Put this app.py in the same "
@@ -677,14 +816,9 @@ with main_tabs[0]:
     # =====================================================================
 
     def custom_statistics_ui():
-        st.caption(
-            "Create, inspect, and manage formulas that can be used throughout "
-            "Baseball Stat Lab."
-        )
-        st.markdown(
-            "Custom formulas are calculated from **period totals**. They can now mix "
-            "batting, pitching, fielding, position, and team/game-context variables."
-        )
+        st.caption("Create and manage formulas. Custom statistics are saved for this browser session.")
+        st.caption("Formulas use selected-period totals.")
+        st.markdown("#### Examples")
         st.code("(BAT.HR * 3 + BAT.BB - BAT.SO) / BAT.PA\nPIT.SO / PIT.BB\n(FLD.PO + FLD.A) / FLD.CHANCES", language=None)
 
         with st.expander("Formula variable browser"):
@@ -827,20 +961,14 @@ with main_tabs[0]:
             st.caption("No special generated statistics saved yet.")
 
         st.divider()
-        st.markdown("#### Global metric-catalog option")
+        st.markdown("#### Advanced statistic options")
         st.checkbox(
-            "Include every aggregated numeric player-period field in predictor/target dropdowns",
+            "Show additional database statistics in prediction and comparison tools",
             value=bool(st.session_state.get("include_raw_dropdown_global_v373", False)),
             key="include_raw_dropdown_global_v373",
-            help=(
-                "Turn this on when you want to select one of the ~200 unified numeric "
-                "six-file variables directly. They are always usable inside custom "
-                "formulas even when this is off."
-            ),
         )
         st.caption(
-            "This setting affects metric dropdowns throughout the app. Streamlit "
-            "automatically reruns when you change it."
+            "Stat Search and custom formulas already include these fields."
         )
 
 
@@ -1231,7 +1359,7 @@ with main_tabs[0]:
 
         if mode == "First N batting games":
             n = st.number_input(f"{title} number of batting games", 1, 5000, 100, 25, key=f"{prefix}_first_games")
-            st.caption("Strict window: player must have reached the ending batting game.")
+            st.caption("Requires completion of the selected game range.")
             return {"mode": mode, "end_game": int(n)}
 
         if mode == "Batting games N through M":
@@ -1371,6 +1499,202 @@ with main_tabs[0]:
             ORDER BY player_name, first_recorded_season, id
         """).fetchdf()
 
+
+
+    def _bsl_stat_label(token):
+        names = {
+            "G": "Games", "PA": "Plate Appearances", "AB": "At Bats", "R": "Runs",
+            "H": "Hits", "1B": "Singles", "2B": "Doubles", "3B": "Triples",
+            "HR": "Home Runs", "RBI": "Runs Batted In", "BB": "Walks",
+            "IBB": "Intentional Walks", "SO": "Strikeouts", "K": "Strikeouts",
+            "SB": "Stolen Bases", "CS": "Caught Stealing", "HBP": "Hit By Pitch",
+            "SH": "Sacrifice Hits", "SF": "Sacrifice Flies", "GDP": "Grounded Into Double Plays",
+            "ROE": "Reached On Error", "TB": "Total Bases", "XBH": "Extra-Base Hits",
+            "IP": "Innings Pitched", "IPOUTS": "Pitching Outs", "BF": "Batters Faced",
+            "ER": "Earned Runs", "W": "Wins", "L": "Losses", "SV": "Saves",
+            "GS": "Games Started", "GF": "Games Finished", "CG": "Complete Games",
+            "WP": "Wild Pitches", "BK": "Balks", "PO": "Putouts", "A": "Assists",
+            "E": "Errors", "DP": "Double Plays", "TP": "Triple Plays",
+            "PB": "Passed Balls", "CHANCES": "Total Chances", "OUTS": "Defensive Outs",
+            "INN": "Defensive Innings", "XI": "Catcher Interference",
+        }
+        if token == "None":
+            return "None"
+        prefix, _, code = token.partition(".")
+        domain = {"BAT": "Batting", "PIT": "Pitching", "FLD": "Fielding", "POS": "Position", "CTX": "Context"}.get(prefix, prefix)
+        name = names.get(code, code.replace("_", " ").title())
+        if prefix == "PIT" and code in {"H", "HR", "R", "2B", "3B", "SB", "CS"}:
+            name += " Allowed"
+        return f"{domain} • {name} ({code})"
+
+    def stat_search_ui():
+        catalog = build_metric_catalog(True)
+        def display_label(label):
+            metric = catalog[label]
+            if metric.get("raw"):
+                return _bsl_stat_label(metric["formula"])
+            return label.replace("★ Custom", "Custom")
+
+        # Include derived counting fields not represented by raw database columns.
+        for token, name, domain in [
+            ("BAT.1B", "Singles", "Batting"),
+            ("BAT.XBH", "Extra-base hits", "Batting"),
+        ]:
+            try:
+                label, metric = make_metric(f"{domain} • {name}", token.split(".")[1], token, "None", domain)
+                catalog[label] = metric
+            except ValueError:
+                pass
+        categories = ["All"] + sorted({m["category"] for m in catalog.values()})
+        a, b = st.columns(2)
+        with a:
+            domain = st.selectbox("Category", categories, key="bsl_search_domain")
+        with b:
+            mode = st.selectbox("Search type", ["Player seasons", "Career totals", "Year-range totals"], index=1, key="bsl_search_mode")
+        labels = [k for k, m in catalog.items() if domain == "All" or m["category"] == domain]
+        if not labels:
+            st.info("No statistics available.")
+            return
+        preferred = ["Raw • BAT.HR", "Batting • Batting average", "Batting • OPS"]
+        defaults = [next((k for k in labels if k.startswith(p)), None) for p in preferred]
+        defaults = [k for k in defaults if k] or labels[:1]
+        key = "bsl_search_stats_" + domain
+        if key in st.session_state:
+            st.session_state[key] = [k for k in st.session_state[key] if k in labels]
+        selected = st.multiselect("Statistics", labels, default=defaults, key=key, format_func=display_label)
+        if not selected:
+            st.info("Select at least one statistic.")
+            return
+        c, d = st.columns(2)
+        with c:
+            if mode == "Career totals":
+                years = (MIN_YEAR, MAX_YEAR)
+            else:
+                years = st.slider("Years", MIN_YEAR, MAX_YEAR, (MIN_YEAR, MAX_YEAR), key="bsl_search_years")
+        with d:
+            player = st.text_input("Player name (optional)", placeholder="Player name", key="bsl_search_player")
+        c, d, e = st.columns(3)
+        with c:
+            sort_key = "bsl_search_sort"
+            if st.session_state.get(sort_key) not in selected:
+                st.session_state[sort_key] = selected[0]
+            sort_label = st.selectbox("Sort by", selected, key=sort_key, format_func=display_label)
+        with d:
+            direction = st.selectbox("Order", ["Highest first", "Lowest first"], key="bsl_search_order")
+        with e:
+            limit = st.selectbox("Results", [10, 25, 50, 100, 500, "All"], index=2, key="bsl_search_limit")
+        c, d = st.columns(2)
+        with c:
+            sample = st.selectbox("Minimum qualification", list(SAMPLE_FORMULAS), key="bsl_search_sample", format_func=_bsl_stat_label)
+        with d:
+            minimum = st.number_input("Minimum value", min_value=0.0, value=0.0, key="bsl_search_min", disabled=sample == "None")
+        filters = []
+        with st.expander("Stat filters"):
+            count = st.number_input("Number of filters", min_value=0, max_value=5, value=0, step=1, key="bsl_search_filter_count")
+            for i in range(int(count)):
+                c, d, e = st.columns([2, 1, 1])
+                with c:
+                    fkey = f"bsl_search_filter_metric_{i}"
+                    if st.session_state.get(fkey) not in labels:
+                        st.session_state[fkey] = labels[0]
+                    metric = st.selectbox("Statistic", labels, key=fkey, format_func=display_label)
+                with d:
+                    op = st.selectbox("Condition", [">=", "<=", ">", "<", "="], key=f"bsl_search_filter_op_{i}")
+                with e:
+                    value = st.number_input("Value", value=0.0, format="%.4f", key=f"bsl_search_filter_value_{i}")
+                filters.append((metric, op, value))
+        config = (mode, tuple(years), player, tuple(selected), sort_label, direction, limit, sample, minimum, tuple(filters), tuple((k, catalog[k]["formula"]) for k in dict.fromkeys(selected + [f[0] for f in filters])))
+        run_search = st.button("Search", type="primary", key="bsl_search_go")
+        if run_search or len(st.session_state.get("bsl_search_result", ())) != 4:
+            try:
+                all_labels = list(dict.fromkeys(selected + [f[0] for f in filters]))
+                aliases = {k: f"stat_{i}" for i, k in enumerate(all_labels)}
+                fields = {"period_seasons"}
+                for k in all_labels:
+                    fields.update(catalog[k]["required"])
+                sample_expr = "NULL"
+                if sample != "None":
+                    sample_expr, required = compile_formula(SAMPLE_FORMULAS[sample])
+                    fields.update(required)
+                lo, hi = map(int, years)
+                if mode == "Player seasons":
+                    period = f"SELECT m.id, m.season AS period_start, m.season AS period_end, {period_select_fields(fields)} FROM player_seasons_master m WHERE m.season BETWEEN {lo} AND {hi} GROUP BY m.id, m.season"
+                else:
+                    period = season_period_from_condition(f"m.season BETWEEN {lo} AND {hi}", fields)
+                exprs = ", ".join(f"{catalog[k]['expr']} AS {aliases[k]}" for k in all_labels)
+                sql = f"""
+                    WITH periods AS ({period}), calculated AS (
+                        SELECT *, {exprs}, {sample_expr} AS qualification FROM periods
+                    )
+                    SELECT c.id, COALESCE(NULLIF(TRIM(CONCAT_WS(' ', p.first_name, p.last_name)), ''), c.id) AS player_name,
+                        c.period_start, c.period_end, c.qualification, {", ".join("c."+aliases[k] for k in all_labels)}
+                    FROM calculated c LEFT JOIN players p ON c.id = p.id
+                """
+                with st.spinner("Searching statistics…"):
+                    frame = run_candidate_query(sql).copy()
+                if player.strip():
+                    frame = frame[frame["player_name"].str.contains(player.strip(), case=False, regex=False, na=False)]
+                if sample != "None":
+                    frame = frame[frame["qualification"].ge(minimum)]
+                for k, op, value in filters:
+                    col = frame[aliases[k]]
+                    mask = {">=": col.ge, "<=": col.le, ">": col.gt, "<": col.lt, "=": col.eq}[op](value)
+                    frame = frame[mask.fillna(False)]
+                frame = frame.dropna(subset=[aliases[sort_label]]).sort_values(
+                    [aliases[sort_label], "player_name", "period_start", "id"],
+                    ascending=[direction == "Lowest first", True, True, True], kind="stable")
+                total = len(frame)
+                frame["Rank"] = frame[aliases[sort_label]].rank(method="min", ascending=direction == "Lowest first").astype(int)
+                if limit != "All":
+                    frame = frame.head(int(limit))
+                base = ["Rank", "player_name", "period_start"] + ([] if mode == "Player seasons" else ["period_end"])
+                short_names = {}
+                used = {"Rank", "Player", "Season", "First season", "Last season"}
+                for k in selected:
+                    metric = catalog[k]
+                    short = metric["short"].split(".")[-1] if metric.get("raw") else metric["short"]
+                    if short in used:
+                        short = f"{metric['category']} {short}"
+                    if short in used:
+                        short = display_label(k)
+                    if short in used:
+                        short += f" ({len(used)})"
+                    used.add(short)
+                    short_names[aliases[k]] = short
+                frame = frame[base + [aliases[k] for k in selected]].rename(columns={
+                    "player_name": "Player", "period_start": "Season" if mode == "Player seasons" else "First season",
+                    "period_end": "Last season", **short_names})
+                format_columns = {}
+                for k in selected:
+                    metric = catalog[k]
+                    short = metric["short"].split(".")[-1] if metric.get("raw") else metric["short"]
+                    name = short_names[aliases[k]]
+                    if short in {"AVG", "OBP", "SLG", "OPS", "ISO", "BABIP", "BABIPa", "FPCT"}:
+                        fmt = "%.3f"
+                    elif "%" in short:
+                        fmt = "percent"
+                    elif short in {"ERA", "WHIP", "K/9", "BB/9", "H/9", "HR/9", "K/BB", "BB/K", "FIP-core", "IP"}:
+                        fmt = "%.2f"
+                    elif short in {"G", "PA", "AB", "R", "H", "1B", "2B", "3B", "HR", "RBI", "BB", "IBB", "SO", "K", "SB", "CS", "HBP", "SH", "SF", "GDP", "ROE", "TB", "XBH", "W", "L", "SV", "GS", "GF", "CG", "BF", "ER", "WP", "BK", "PO", "A", "E", "DP", "TP", "PB", "CHANCES", "OUTS", "IPOUTS", "Seasons"}:
+                        fmt = "localized"
+                    else:
+                        fmt = "%.3f"
+                    format_columns[name] = fmt
+                st.session_state["bsl_search_result"] = (config, frame, total, format_columns)
+            except Exception as exc:
+                st.session_state.pop("bsl_search_result", None)
+                st.error(f"Search failed: {exc}")
+        result = st.session_state.get("bsl_search_result")
+        if result and result[0] == config and len(result) == 4:
+            frame, total, formats = result[1:]
+            st.caption(f"{total:,} matching results")
+            st.dataframe(frame, hide_index=True, use_container_width=True,
+                         column_config={name: st.column_config.NumberColumn(format=fmt) for name, fmt in formats.items()})
+            st.download_button("Download CSV", frame.to_csv(index=False), "baseball_stats.csv", "text/csv", key="bsl_search_download")
+
+
+    if page == "Stat Search":
+        stat_search_ui()
 
     # =====================================================================
     # SIGNATURE STAT FINDER
@@ -3232,7 +3556,7 @@ with main_tabs[0]:
         if include_fielding and has_fielding:
             domains.append("fielding")
 
-        # "Deep cuts" still increases how many plausible candidates from each
+        # "Extended Search" still increases how many plausible candidates from each
         # simplicity layer receive a full league-wide check. It no longer starts
         # the search at a more complicated layer.
         deep_mode = int(max_level) >= 3
@@ -3369,13 +3693,8 @@ with main_tabs[0]:
 
 
     def signature_stat_ui():
-        st.markdown("### Layered grammar generator")
-        st.caption(
-            "Simplicity-first search: plain stats are checked first, then exactly one "
-            "qualification, then two, and so on through five. A more complicated "
-            "record can never outrank a valid simpler one. Public searches run in small batches and may take longer. Opponents and stadiums "
-            "are never used just to manufacture a record."
-        )
+        st.caption("Find MLB records for a selected player.")
+        st.warning("This search may take several minutes.")
 
         players = all_players().copy()
 
@@ -3401,21 +3720,15 @@ with main_tabs[0]:
                 f"Player ({len(players):,} available)",
                 players["signature_label"].tolist(),
                 index=None,
-                placeholder="Type a player name…",
+                placeholder="Player name",
                 key="signature_player_v24",
             )
         with c2:
             depth_label = st.selectbox(
                 "Generator depth",
-                ["Funny", "Deep cuts"],
+                ["Standard Search", "Extended Search"],
                 index=0,
                 key="signature_depth_v24",
-                help=(
-                    "Both modes ALWAYS begin with zero qualifications, then one, then "
-                    "two, etc. Deep cuts checks a larger shortlist within each layer; "
-                    "it does not skip the simple layers. Opponent and stadium names "
-                    "are never used as specificity knobs."
-                ),
             )
 
         o1, o2, o3 = st.columns(3)
@@ -3424,20 +3737,12 @@ with main_tabs[0]:
                 "Allow natural cohorts",
                 value=True,
                 key="signature_cohorts_v24",
-                help=(
-                    "If no pure all-MLB record exists, the generator may use a normal cohort "
-                    "such as primary position or debut decade. These are clearly labeled."
-                ),
             )
         with o2:
             allow_team = st.checkbox(
                 "Allow franchise records",
                 value=False,
                 key="signature_team_v24",
-                help=(
-                    "Off by default. MLB-wide, single-season, and natural-cohort records "
-                    "are preferred before a team-code record."
-                ),
             )
         with o3:
             include_fielding = st.checkbox(
@@ -3446,12 +3751,9 @@ with main_tabs[0]:
                 key="signature_fielding_v24",
             )
 
-        st.caption(
-            "Pure MLB-wide only? Turn **Natural cohorts** and **Franchise records** both off."
-        )
 
         if selected is None:
-            st.info("Choose a player, then click **Generate interesting record**.")
+            st.info("Select a player to begin.")
             return
 
         pid = players.loc[
@@ -3460,13 +3762,10 @@ with main_tabs[0]:
         player_name = players.loc[
             players["id"] == pid, "player_name"
         ].iloc[0]
-        max_level = 2 if depth_label == "Funny" else 3
+        max_level = 2 if depth_label == "Standard Search" else 3
 
-        if st.button("Generate interesting record", type="primary"):
-            with st.spinner(
-                "Checking plain records first, then one qualification, then two, "
-                "and expanding only when every simpler layer fails…"
-            ):
+        if st.button("Find Player Records", type="primary"):
+            with st.spinner("Searching records…"):
                 try:
                     with signature_resources(con):
                         records, near, generated_count, evaluated_count = find_signature_stats(
@@ -3615,12 +3914,12 @@ with main_tabs[0]:
                     use_container_width=True,
                     hide_index=True,
                 )
-            if depth_label != "Deep cuts":
+            if depth_label != "Extended Search":
                 st.caption(
                     "The search already checked zero through five qualifications in order. If this message appears, the database has no usable regular-season game row for the selected player."
                 )
 
-        with st.expander("How the simplicity-first signature search works"):
+        with st.expander("Search Methodology"):
             st.markdown(
                 """
     The generator does **not** search arbitrary weighted formulas. It builds readable
@@ -3683,14 +3982,7 @@ with main_tabs[0]:
 
 
 
-    st.divider()
-    open_signature_stat = st.toggle(
-        "🏆 Signature Stat Generator",
-        value=False,
-        key="open_signature_stat_generator_v371",
-        help="Open the full Signature Stat Generator.",
-    )
-    if open_signature_stat:
+    if page == "Signature Stat Generator":
         signature_stat_ui()
 
 
@@ -6231,12 +6523,6 @@ with main_tabs[0]:
                     "All MiLB players",
                 ],
                 key="milb_player_population_v35",
-                help=(
-                    "Individual timelines use the local Chadwick MLBAM↔Retrosheet "
-                    "crosswalk when it is installed. This broad search-population "
-                    "filter still uses the existing exact-name reference and remains "
-                    "provisional until the cohort tables are crosswalk-aware."
-                ),
             )
 
         search_df = features
@@ -6250,7 +6536,7 @@ with main_tabs[0]:
                 f"Search {len(search_df):,} MiLB players",
                 search_df["search_label"].tolist(),
                 index=None,
-                placeholder="Type a prospect name…",
+                placeholder="Player name",
                 key="milb_player_search_v35",
             )
 
@@ -14258,11 +14544,6 @@ with main_tabs[0]:
                 "Strict historical backtest",
                 value=True,
                 key="pp_hist_strict_v56",
-                help=(
-                    "Recommended for honest historical comparison. Model training "
-                    "uses only 5-year outcomes that would already have been knowable "
-                    "by the end of the selected season."
-                ),
             )
 
         with o2:
@@ -14270,10 +14551,6 @@ with main_tabs[0]:
                 "Exclude players already in MLB",
                 value=True,
                 key="pp_hist_exclude_mlb_v56",
-                help=(
-                    "Removes rehab/return players who had already debuted in MLB "
-                    "before the selected season ended."
-                ),
             )
 
         with o3:
@@ -15911,10 +16188,6 @@ with main_tabs[0]:
                 "Exclude players first observed in 2015",
                 value=True,
                 key="pp_exclude_2015_v50",
-                help=(
-                    "Recommended. The dataset begins in 2015, so those players "
-                    "may already have had unobserved professional development."
-                ),
             )
         with o2:
             minimum_games = st.slider(
@@ -15937,11 +16210,6 @@ with main_tabs[0]:
             "Also project one specific player",
             value=False,
             key="pp_single_enable_v51",
-            help=(
-                "The selected player's future outcome is excluded from model fitting. "
-                "For a historical player, this acts like an out-of-sample-at-the-player "
-                "projection from only the chosen first X MiLB seasons."
-            ),
         )
 
         selected_player_id = None
@@ -15951,7 +16219,7 @@ with main_tabs[0]:
             player_search_text = st.text_input(
                 "Search player by name or MLBAM player ID",
                 value="",
-                placeholder="e.g. Jasson Domínguez, Allen Facundo, 691176",
+                placeholder="Player name",
                 key="pp_single_search_v51",
             )
 
@@ -16767,21 +17035,8 @@ with main_tabs[0]:
     """
             )
 
-    st.divider()
-    st.caption("Prospect Development and Prediction Labs are unavailable in the public edition due to data licensing restrictions.")
-    st.divider()
-    open_custom_statistics = st.toggle(
-        "🧮 Custom Statistics",
-        value=False,
-        key="open_custom_statistics_v373",
-        help=(
-            "Create, inspect, or delete custom formulas and manage the global "
-            "raw-field metric catalog."
-        ),
-    )
-    if open_custom_statistics:
+    if page == "Custom Statistics":
         custom_statistics_ui()
-
 
 
     # =====================================================================
@@ -18889,10 +19144,8 @@ with main_tabs[0]:
 
 
     def longevity_predictor_lab_ui():
-        st.caption(
-            "This mode is specifically built for questions like: "
-            "“Using only a player's first three MLB seasons, invent the best readable stat combination you can find for predicting how long the rest of his career will last.”"
-        )
+        st.caption("Predict career length from early-career statistics.")
+        st.warning("This search may take several minutes.")
 
         pool = _finder_metric_pool()
         labels = [
@@ -18925,10 +19178,6 @@ with main_tabs[0]:
                 value=5,
                 step=1,
                 key="longevity_retirement_buffer_v26",
-                help=(
-                    "A five-season buffer excludes active/recent players whose eventual career length is not yet known. "
-                    "It is an operational completed-career rule, not an official retirement designation."
-                ),
             )
         with d:
             split_mode = st.selectbox(
@@ -18936,10 +19185,6 @@ with main_tabs[0]:
                 ["Player holdout", "Later-era holdout"],
                 index=1,
                 key="longevity_split_v26",
-                help=(
-                    "Later-era holdout is the stricter default here: the finder learns on earlier-debuting completed careers "
-                    "and is finally judged on a later-debuting completed-career group."
-                ),
             )
 
         target_info = LONGEVITY_TARGETS[target_key]
@@ -19009,11 +19254,6 @@ with main_tabs[0]:
                 ["Readable only", "Balanced", "Deeper readable search"],
                 index=1,
                 key="longevity_style_v26",
-                help=(
-                    "Readable only uses levels/trends/consistency and fitted blends. "
-                    "Balanced also tries log/square-root versions of promising nonnegative features. "
-                    "Deeper readable search uses a lighter complexity penalty."
-                ),
             )
         with s2:
             max_features = st.slider(
@@ -19037,10 +19277,6 @@ with main_tabs[0]:
                 "Auto-add playing-time durability",
                 value=True,
                 key="longevity_durability_v26",
-                help=(
-                    "Adds first-window games, PA, and IP as possible ingredients. "
-                    "This is recommended because early playing time is itself legitimate information about future career survival."
-                ),
             )
 
         f1, f2, f3 = st.columns(3)
@@ -19189,7 +19425,7 @@ with main_tabs[0]:
                 int(result.get("retirement_buffer", retirement_buffer)),
             )
 
-        with st.expander("Why this should align better than the original formula generator"):
+        with st.expander("Model Methodology"):
             st.markdown(
                 """
     The original predictor finder mostly searched **aggregate formulas**. For longevity,
@@ -19220,10 +19456,8 @@ with main_tabs[0]:
 
 
     def automated_predictor_finder_ui():
-        st.caption(
-            "Choose what you want to predict and what early-period statistics the machine is allowed to use. "
-            "It searches on discovery players, penalizes needless complexity, and reports the winner on an untouched holdout set."
-        )
+        st.caption("Find formulas that predict a selected statistic.")
+        st.warning("This search may take several minutes.")
 
         pool = _finder_metric_pool()
         labels = list(pool.keys())
@@ -19297,10 +19531,6 @@ with main_tabs[0]:
                 ["Standard stats only", "Balanced formulas", "Adventurous formulas"],
                 index=1,
                 key="finder_style_v25",
-                help=(
-                    "Standard uses named inputs and fitted blends. Balanced also generates simple ratios/averages/differences. "
-                    "Adventurous additionally considers products and uses a lighter complexity penalty."
-                ),
             )
         with s2:
             max_complexity = st.slider(
@@ -19314,7 +19544,6 @@ with main_tabs[0]:
                 ["Player holdout", "Later-era holdout"],
                 index=0,
                 key="finder_split_v25",
-                help="Player holdout reserves a deterministic 25% of players. Later-era holdout reserves the latest-debuting quarter.",
             )
         with s4:
             min_players = st.number_input(
@@ -19389,10 +19618,6 @@ with main_tabs[0]:
                 "Require all selected inputs",
                 value=True,
                 key="finder_common_population_v25",
-                help=(
-                    "Recommended for fair stat-vs-stat comparisons: every searched player must have every selected named input. "
-                    "Turn it off to let different candidate formulas use their own available-player subsets; coverage is then penalized."
-                ),
             )
 
         tolerance = st.number_input(
@@ -19421,7 +19646,7 @@ with main_tabs[0]:
 
         if run:
             try:
-                with st.spinner("Building the search population from DuckDB…"):
+                with st.spinner("Preparing player data…"):
                     data, aliases = _finder_build_dataset(
                         input_labels,
                         target_label,
@@ -19451,7 +19676,7 @@ with main_tabs[0]:
                         f"Only {len(data):,} players remain before formula search. Lower the minimum samples, widen the era, or choose broader inputs."
                     )
 
-                with st.spinner("Searching candidate statistics and models on discovery players…"):
+                with st.spinner("Evaluating candidate models…"):
                     result = _finder_run_search(
                         data,
                         input_labels,
@@ -19486,7 +19711,7 @@ with main_tabs[0]:
                 result.get("target_period_name", target_period_name),
             )
 
-        with st.expander("How the automated search avoids fooling itself"):
+        with st.expander("Model Validation"):
             st.markdown(
                 """
     **Discovery and validation are separate.** Candidate stats, formula transformations,
@@ -22001,7 +22226,7 @@ with main_tabs[0]:
             "Player",
             players["formula_label"].tolist(),
             index=None,
-            placeholder="Type a player name…",
+            placeholder="Player name",
             key=f"{key_prefix}_player",
         )
 
@@ -22711,7 +22936,7 @@ with main_tabs[0]:
         )
 
         if stats["group_n"] == 0:
-            st.warning("No untouched validation players meet that early-signal threshold.")
+            st.warning("No validation players match these filters.")
             return
 
         st.success(
@@ -22956,10 +23181,8 @@ with main_tabs[0]:
 
 
     def automated_statistical_discovery_ui():
-        st.caption(
-            "Ask the lab to search for strong or surprising early-career relationships you did not specify in advance. "
-            "It can compare levels and trajectories from the first N seasons with later-career outcomes across batting, pitching, fielding, position, and context."
-        )
+        st.caption("Search for relationships between early-career and later-career statistics.")
+        st.warning("This search may take several minutes.")
 
         pool = {
             label: metric
@@ -23084,11 +23307,6 @@ with main_tabs[0]:
             index=0,
             horizontal=True,
             key="discovery_direction_mode_v34",
-            help=(
-                "Good early → good later only uses baseball-favorable directions. "
-                "Higher TB is good, lower hitter K% is good, and lower ERA is good. "
-                "Bad-early → bad-later relationships are excluded."
-            ),
         )
         positive_only = direction_mode == "Good early → good later only"
 
@@ -23098,7 +23316,6 @@ with main_tabs[0]:
                 "Search levels + trajectories",
                 value=True,
                 key="discovery_trajectory_v27",
-                help="Adds final-season level, trend, annual mean, and season-to-season consistency to the early-career search.",
             )
         with o2:
             exclude_same_stat = st.checkbox(
@@ -23114,7 +23331,6 @@ with main_tabs[0]:
                 0.015,
                 0.005,
                 key="discovery_cross_bonus_v27",
-                help="A small discovery-ranking preference for relationships that cross stat families. Holdout results are never used for this bonus.",
             )
         with o4:
             min_players = st.number_input(
@@ -23132,10 +23348,6 @@ with main_tabs[0]:
                 "Search combinations of early signals",
                 value=True,
                 key="discovery_combinations_v28",
-                help=(
-                    "After scoring single early-career signals, test small combinations "
-                    "of the strongest discovery-stage signals against each later target."
-                ),
             )
         with cc2:
             max_combination_size = st.selectbox(
@@ -23154,10 +23366,6 @@ with main_tabs[0]:
                 step=1,
                 disabled=not search_combinations,
                 key="discovery_combo_shortlist_v28",
-                help=(
-                    "Combinations are generated from this many of the strongest single "
-                    "signals for each target. Larger values search more combinations but take longer."
-                ),
             )
 
         f1, f2, f3 = st.columns(3)
@@ -23187,9 +23395,9 @@ with main_tabs[0]:
             )
 
         if len(predictor_labels) > 30:
-            st.warning("Choose 30 or fewer early-career statistics for a responsive discovery search.")
+            st.warning("Select up to 30 early-career statistics.")
         if len(target_labels) > 12:
-            st.warning("Choose 12 or fewer later-career targets for a responsive discovery search.")
+            st.warning("Select up to 12 later-career statistics.")
 
         disabled = (
             not predictor_labels
@@ -23205,7 +23413,7 @@ with main_tabs[0]:
             key="discovery_run_v27",
         ):
             try:
-                with st.spinner("Building early-career and later-career discovery data…"):
+                with st.spinner("Preparing career statistics…"):
                     data, pred_aliases, target_aliases = _discovery_build_dataset(
                         predictor_labels,
                         target_labels,
@@ -23619,12 +23827,18 @@ with main_tabs[0]:
         labels = ["Any"]
 
         if scope in {"MLB", "Both"}:
-            for team in _ge_mlb_team_codes():
+            codes = _ge_mlb_team_codes()
+            modern = dict(RETROSHEET_TO_FAN_NAME)
+            modern.pop("OAK", None)
+            athletics_code = next((code for code in ("ATH", "OAK") if code in codes), None)
+            if athletics_code:
+                modern[athletics_code] = "Athletics"
+            for team in sorted(codes, key=lambda code: (code not in modern, modern.get(code, _ge_mlb_display_name(code)).casefold(), code)):
                 fan_abbrev = _ge_mlb_display_abbrev(team)
-                fan_name = _ge_mlb_display_name(team)
+                fan_name = modern.get(team, _ge_mlb_display_name(team))
 
                 if fan_name != fan_abbrev:
-                    friendly = f"{fan_abbrev} — {fan_name}"
+                    friendly = f"{fan_name} ({fan_abbrev})"
                 else:
                     friendly = fan_abbrev
 
@@ -26511,11 +26725,6 @@ with main_tabs[0]:
             "Position filter",
             options,
             key=key,
-            help=(
-                "Single-season views use that season's primary position. Era and all-data "
-                "views use the player's primary position across the selected span. "
-                "This is joined from player_seasons_positions and does not rebuild ORI/DRI."
-            ),
         )
         if chosen == "All positions":
             return frame
@@ -26523,16 +26732,8 @@ with main_tabs[0]:
 
 
     def ori_dri_leaderboards_ui():
-        st.subheader("🏆 ORI / DRI Leaderboards")
-        st.caption(
-            "Season, team, player, career, and era totals are read from a small persistent season index. "
-            "A season only has to be calculated once; normal leaderboard viewing never rescans all of plays.csv. "
-            "These leaderboards use regular-season plays only. Team rankings sum identifiable player rows and exclude "
-            "the non-player automatic-runner placement ledger line. Player position filters are joined live from the existing "
-            "player_seasons_positions table, so adding/filtering positions does not rebuild any ORI/DRI season index. "
-            "v6.6.2 also season-centers Fielding DRI within each primary position and Pitching DRI by pitching outs; "
-            "the saved v660 files are not rewritten or rebuilt."
-        )
+        st.caption("Regular-season player and team rankings.")
+        st.warning("Calculating an unindexed season may take several minutes.")
 
         if not PLAYS_DB_PATH.exists():
             st.info("Install/build data/plays/plays.duckdb first.")
@@ -26626,7 +26827,7 @@ with main_tabs[0]:
             if view == "Find player":
                 query = st.text_input(
                     "Player name",
-                    placeholder="e.g. Aaron Judge",
+                    placeholder="Player name",
                     key="ori_dri_find_player_single_v660",
                 ).strip()
                 if not query:
@@ -26689,7 +26890,7 @@ with main_tabs[0]:
         if mode == "Specific player":
             query = st.text_input(
                 "Player name",
-                placeholder="e.g. Babe Ruth",
+                placeholder="Player name",
                 key="ori_dri_specific_player_v660",
             ).strip()
             if not query:
@@ -26759,20 +26960,8 @@ with main_tabs[0]:
             "run expectancy and similar batted-ball outcomes. Total DRI = Mistake + Fielding + Pitching; player total impact = ORI + DRI."
         )
 
-        if not audit.empty:
-            cols = st.columns(max(1, min(4, len(audit))))
-            for i, (_, r) in enumerate(audit.iterrows()):
-                cols[i % len(cols)].metric(
-                    f"{r['Team']} run accounting",
-                    f"{float(r['ORI - Opp Mistake DRI']):.2f}",
-                    delta=f"{float(r['Runs']):g} runs • {r['Status']}",
-                    delta_color="off",
-                )
-            if (audit["Status"] != "PASS").any():
-                st.warning(
-                    "ORI/Mistake-DRI accounting did not exactly reconcile for this game. Open the audit and credit breakdowns below; "
-                    "this usually identifies a rare Retrosheet event that needs a more specific attribution rule."
-                )
+        if not audit.empty and (audit["Status"] != "PASS").any():
+            st.warning("Run accounting did not fully reconcile for this game.")
 
         st.markdown("##### Player ORI / DRI")
         display = summary.rename(columns={"team": "Team"})[[
@@ -26789,17 +26978,14 @@ with main_tabs[0]:
         elif dri_model:
             st.info("Pitching/Fielding expected-run DRI unavailable: " + str(dri_model.get("reason", "unknown reason")))
 
-        with st.expander("ORI/Mistake DRI team scoring audit"):
-            st.dataframe(audit, use_container_width=True, hide_index=True)
-
-        with st.expander("ORI/DRI credit-by-credit breakdown"):
+        with st.expander("Play-by-Play ORI / DRI"):
             shown = detail[[
                 "team", "Player", "Metric", "Value", "Inning", "Play #",
                 "Scoring path", "Movement", "Component", "Reason", "Result", "Retrosheet event",
             ]].rename(columns={"team": "Team"})
             st.dataframe(shown, use_container_width=True, hide_index=True, height=600)
 
-        with st.expander("How Fielding/Pitching DRI is calculated"):
+        with st.expander("How ORI / DRI Is Calculated"):
             st.markdown(
                 "**Mistake DRI** is the original exact scoring-path responsibility for errors, wild pitches, passed balls, HBP, balks, "
                 "interference, obstruction, and related mistakes. It alone is used with ORI to reconcile actual runs.\n\n"
@@ -26831,7 +27017,6 @@ with main_tabs[0]:
                 st.caption("No parsed Retrosheet play-by-play rows are stored for this game.")
             return
 
-        _ge_render_ori(plays)
         st.markdown("#### Play-by-play")
         if "pbp" in plays.columns:
             pbp_types = [
@@ -26849,13 +27034,8 @@ with main_tabs[0]:
             height=min(800, max(280, 35 * (len(table) + 1))),
         )
 
-        with st.expander("All stored Retrosheet fields for these plays"):
-            st.dataframe(
-                plays,
-                use_container_width=True,
-                hide_index=True,
-                height=500,
-            )
+        _ge_render_ori(plays)
+        return plays
 
 
     def _ge_render_mlb_detail(gid):
@@ -26967,8 +27147,6 @@ with main_tabs[0]:
                 use_container_width=True,
                 hide_index=True,
             )
-
-        _ge_render_mlb_plays(gid)
 
         batting, pitching, fielding = _ge_mlb_box_tables(gid)
 
@@ -27160,24 +27338,17 @@ with main_tabs[0]:
                     hide_index=True,
                 )
 
-        with st.expander("All stored MLB game fields"):
-            st.dataframe(
-                _ge_raw_fields_table(info),
-                use_container_width=True,
-                hide_index=True,
-            )
+        plays = _ge_render_mlb_plays(gid)
 
-        if PLAYS_DB_PATH.exists():
-            st.caption(
-                "This local MLB game view includes Retrosheet game metadata, inning scoring, "
-                "parsed play-by-play, and batting/pitching/fielding box-score records."
-            )
-        else:
-            st.caption(
-                "This local MLB game view includes Retrosheet game metadata, inning scoring, "
-                "and batting/pitching/fielding box-score records. Install plays.csv to add "
-                "event-by-event play-by-play."
-            )
+        with st.expander("Raw Box Score Data"):
+            st.dataframe(_ge_raw_fields_table(info), use_container_width=True, hide_index=True)
+            for label, frame in [("Batting", batting), ("Pitching", pitching), ("Fielding", fielding)]:
+                if frame is not None and not frame.empty:
+                    st.markdown(f"**{label}**")
+                    st.dataframe(frame, use_container_width=True, hide_index=True)
+        if plays is not None and not plays.empty:
+            with st.expander("Raw Play-by-Play Data"):
+                st.dataframe(plays, use_container_width=True, hide_index=True, height=500)
 
 
     def _ge_prefix_table(df, prefixes, base_cols):
@@ -27654,23 +27825,14 @@ with main_tabs[0]:
 
 
     def game_explorer_ui():
-        st.subheader("🔎 Game Explorer")
-        st.caption(
-            "Search the local MLB database by any combination of "
-            "player, year, month, exact date, and one or two teams. Results are "
-            "kept as distinct game IDs, so same-day doubleheaders remain separate. "
-            "MiLB results include **played/completed games only**; scheduled future "
-            "games remain preserved in the database but are excluded from this "
-            "historical game search. MiLB final scores are derived from the stored "
-            "player-game box score when needed, by summing each team's batting runs. "
-            "Retrosheet MLB team IDs are translated to "
-            "familiar fan abbreviations (for example NYA → NYY and LAN → LAD). "
-            + (
-                "MLB play-by-play is installed and appears inside opened games."
-                if PLAYS_DB_PATH.exists()
-                else "MLB play-by-play is optional and is not installed yet."
-            )
-        )
+        shared_game = st.query_params.get("game", "")
+        if shared_game and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", shared_game):
+            if st.button("Back to game search", key="bsl_shared_game_back"):
+                del st.query_params["game"]
+                st.rerun()
+            _ge_render_selected_game("MLB", shared_game, None)
+            return
+        st.caption("Search historical games by player, team or date.")
 
         mcon, milb_path, is_dev = _ge_milb_context()
         has_milb = mcon is not None
@@ -27702,11 +27864,8 @@ with main_tabs[0]:
             player_query = st.text_input(
                 "Player involved",
                 value="",
-                placeholder="e.g. Aaron Judge or Allen Facundo",
+                placeholder="Player name",
                 key="ge_player_v43",
-                help=(
-                    "Partial player-name matching. Leave blank for any player."
-                ),
             )
 
         with f2:
@@ -27754,10 +27913,6 @@ with main_tabs[0]:
                 value="",
                 placeholder="YYYY-MM-DD",
                 key="ge_exact_date_v43",
-                help=(
-                    "Optional. A doubleheader on this date will still return "
-                    "both games as separate results."
-                ),
             )
 
         with f5:
@@ -27846,7 +28001,7 @@ with main_tabs[0]:
             )
         )
 
-        with st.spinner("Searching local game databases…"):
+        with st.spinner("Searching games…"):
             total, rows = _ge_search(
                 scope,
                 filters,
@@ -28047,6 +28202,8 @@ with main_tabs[0]:
         )
         if selected:
             selected_league, selected_key = selected
+            if selected_league == "MLB":
+                st.markdown(f"[Link to this game](?tool=game-explorer&game={selected_key})")
             _ge_render_selected_game(
                 selected_league,
                 selected_key,
@@ -28054,80 +28211,22 @@ with main_tabs[0]:
             )
 
 
-    st.divider()
-    open_ori_dri_leaders = st.toggle(
-        "🏆 ORI / DRI Leaderboards",
-        value=False,
-        key="open_ori_dri_leaders_v660",
-        help=(
-            "Build persistent season ORI/DRI indexes, rank players or teams for a season, "
-            "search a player, or compare leaders across custom eras and all indexed data."
-        ),
-    )
-    if open_ori_dri_leaders:
+    if page == "ORI / DRI Leaderboards":
         ori_dri_leaderboards_ui()
-
-    st.divider()
-    open_game_explorer = st.toggle(
-        "🔎 Game Explorer",
-        value=False,
-        key="open_game_explorer_v43",
-        help=(
-            "Search MLB and MiLB games by player, year, month, exact date, "
-            "and one or two teams; open full stored game and box-score details."
-        ),
-    )
-    if open_game_explorer:
+    if page == "Game Explorer":
         game_explorer_ui()
-
-    st.divider()
-    open_longevity = st.toggle(
-        "🧬 Longevity Predictor Finder",
-        value=False,
-        key="open_longevity_predictor_v371",
-        help="Open the longevity-specific early-career predictor search.",
-    )
-    if open_longevity:
+    if page == "Career Longevity Predictor":
         longevity_predictor_lab_ui()
-
-    st.divider()
-    open_automated_predictor = st.toggle(
-        "🧪 Automated Stat Creator / Predictor Finder",
-        value=False,
-        key="open_automated_predictor_v371",
-        help="Open the general automated predictor/stat-combination search.",
-    )
-    if open_automated_predictor:
+    if page == "Automated Predictor":
         automated_predictor_finder_ui()
-
-    st.divider()
-    open_stat_discovery = st.toggle(
-        "🔭 Automated Statistical Discovery",
-        value=False,
-        key="open_statistical_discovery_v371",
-        help="Open the broad discovery engine for surprising statistical relationships.",
-    )
-    if open_stat_discovery:
+    if page == "Statistical Discovery":
         automated_statistical_discovery_ui()
-
-
-    st.divider()
-    open_stat_comparison_lab = st.toggle(
-        "📊 Stat Comparison & Prediction Lab",
-        value=False,
-        key="open_stat_comparison_lab_v372",
-        help=(
-            "Open the six-step manual workflow for comparing statistics, "
-            "testing predictive quality, filtering populations, and inspecting players."
-        ),
-    )
-
-    if open_stat_comparison_lab:
+    if page == "Stat Comparison":
         # =====================================================================
         # 1. BUILD COMPARISON
         # =====================================================================
 
-        st.subheader("1. Build the comparison")
+        st.subheader("1. Select Statistics")
 
         metric_labels = list(METRICS.keys())
         saved_special_stats = load_generated_stats()
@@ -28136,6 +28235,23 @@ with main_tabs[0]:
             for item in saved_special_stats
         }
         predictor_labels = metric_labels + list(special_pred_options.keys())
+        def _comparison_preset(pred, target):
+            st.session_state["pred_metric"] = pred
+            st.session_state["target_metric"] = target
+            st.session_state["pred_period_type"] = "First N career seasons"
+            st.session_state["pred_first_n"] = 3
+            st.session_state["target_period_type"] = "Career after first N career seasons"
+            st.session_state["target_after_n"] = 3
+        examples = [
+            ("Early OPS vs. later AVG", "Batting • OPS", "Batting • Batting average (AVG)"),
+            ("Early strikeout rate vs. later ERA", "Pitching • Strikeout rate (K/BF)", "Pitching • Earned run average (ERA)"),
+            ("Early walk rate vs. later OBP", "Batting • Walk rate (BB/PA)", "Batting • On-base percentage (OBP)"),
+        ]
+        with st.expander("Example comparisons"):
+            for title, pred, target in examples:
+                if pred in METRICS and target in METRICS:
+                    st.button(title, key=f"bsl_compare_{title}", on_click=_comparison_preset, args=(pred, target))
+
 
         if "pred_metric" in st.session_state and st.session_state["pred_metric"] not in predictor_labels:
             del st.session_state["pred_metric"]
@@ -28223,7 +28339,7 @@ with main_tabs[0]:
         # 2. FILTER POPULATION
         # =====================================================================
 
-        st.subheader("2. Filter the population")
+        st.subheader("2. Player Filters")
 
         f1, f2, f3, f4 = st.columns(4)
         with f1:
@@ -28368,7 +28484,7 @@ with main_tabs[0]:
         ORDER BY player_name, p.id
         """
 
-        with st.spinner("Building this comparison from the six-file local database…"):
+        with st.spinner("Calculating comparison…"):
             candidates = run_candidate_query(candidate_sql).copy()
 
         candidates["predictor_stat_available"] = candidates["predictor_value"].notna()
@@ -28408,7 +28524,7 @@ with main_tabs[0]:
         # 3. RELATIONSHIP RESULTS
         # =====================================================================
 
-        st.subheader("3. Relationship results")
+        st.subheader("3. Statistical Results")
 
         if len(df) < 2:
             st.warning("Fewer than two players match these settings. The eligibility funnel and player lookup below still work.")
@@ -28502,7 +28618,7 @@ with main_tabs[0]:
         # 4. PREDICTIVE QUALITY
         # =====================================================================
 
-        st.subheader("4. How good is this as a predictor?")
+        st.subheader("4. Predictive Performance")
 
         if not analysis_available or len(df) < 10:
             st.warning("At least 10 qualifying players are required for held-out predictive testing.")
@@ -28519,7 +28635,6 @@ with main_tabs[0]:
                     value=float(tol_default),
                     step=max(float(tol_default) / 10, .001),
                     format="%.4f",
-                    help="Your definition of close enough: e.g. .020 for AVG within 20 points or 5 for career length within five seasons.",
                 )
                 within = float(np.mean(np.abs(cv["errors"]) <= tol))
                 baseline_within = float(np.mean(np.abs(cv["baseline_errors"]) <= tol))
@@ -28583,7 +28698,7 @@ with main_tabs[0]:
         # 5. ELIGIBILITY FUNNEL
         # =====================================================================
 
-        st.subheader("5. Population eligibility")
+        st.subheader("5. Sample Selection")
         steps = [
             ("All players in database", pd.Series(True, index=candidates.index)),
             (f"Has predictor period ({pred_period_name})", candidates["has_predictor_period"].fillna(False)),
@@ -28617,7 +28732,7 @@ with main_tabs[0]:
         # 6. PLAYER LOOKUP
         # =====================================================================
 
-        st.subheader("6. Inspect any player")
+        st.subheader("6. Player Lookup")
         players_df = all_players().copy()
 
 
@@ -28640,7 +28755,7 @@ with main_tabs[0]:
             f"Search all {len(players_df):,} players",
             players_df["search_label"].tolist(),
             index=None,
-            placeholder="Type a player name…",
+            placeholder="Player name",
         )
 
         if selected:
@@ -28699,100 +28814,54 @@ with main_tabs[0]:
     # NOTES
     # =====================================================================
 
-    with st.expander("📚 Data & methodology — global notes"):
-        st.caption(
-            "These notes apply across Baseball Stat Lab. Tool-specific caveats "
-            "remain inside the individual tool where relevant."
-        )
-        st.markdown(
-            """
-    **Local MLB sources:** allplayers.csv, batting.csv, gameinfo.csv, teamstats.csv,
-    pitching.csv, and fielding.csv remain in the main Retrosheet DuckDB. Parsed
-    `plays.csv` is supported through a separate local `data/plays/plays.duckdb` so
-    the large play-level table does not bloat or endanger the established main database.
+    if page == "About":
+        st.title("About BaseballStatLab")
+        notice = (ROOT / "DATA_NOTICE.txt").read_text().strip()
+        st.markdown(f"""
+<style>
+[data-testid="stMarkdownContainer"]:has(.bsl-about-rule) .bsl-about-rule {{
+    border: 0; border-top: 1px solid #d7d6ce; margin: 12px 0 10px;
+}}
+[data-testid="stMarkdownContainer"]:has(.bsl-about-rule) h3 {{
+    padding-top: 0; margin-top: 0;
+}}
+</style>
 
-    **MiLB local database:** the completed 2015–2026 collection is read from
-    `data/milb/milb.duckdb` (with the old dev snapshot used only as a fallback if present).
-    Normal Prospect Development, Prospect Prediction, and Game Explorer use is local and do
-    not query MLB's web API.
+BaseballStatLab is an independent baseball analytics platform I developed to explore historical MLB data, create new statistics, and evaluate relationships between player performance metrics.
 
-    **Prospect Prediction Lab:** predictor features are frozen at the end of a player-specific
-    MiLB checkpoint and outcomes are attached afterward. Historical Team Prospect Backtest can
-    reconstruct a complete observed team-season, score every prospect using only information
-    available through that season, and compare those probabilities with later MLB/current-level
-    outcomes. Strict historical mode additionally restricts model training to five-year outcomes
-    that would already have been knowable by the selected season cutoff. The All-Model Player Consensus can
-    train every applicable configuration from the fixed Step-6 validation universe for one
-    selected player, report per-model YES/NO votes, keep arrival horizons separate, and combine
-    same-target calibrated probabilities using discovery-only reliability weights.
-    Consensus results are stored in Streamlit session state after training, so opening
-    the roster ranking or changing display controls does not require retraining or erase the
-    player's model output.
-    The Current Roster Prospect Ranking uses the selected player's latest observed MiLB
-    team/level, ranks non-inactive players whose latest same-season MiLB assignment is that
-    same club, and defaults to the latest-checkpoint 5-year arrival estimate. Because official
-    transaction/IL data are not stored, this is explicitly an observed-roster proxy rather
-    than an official roster. Insufficient-follow-up players remain
-    unresolved. Players first observed in 2015 are excluded by default because of left-censoring.
-    Automatic feature/model selection uses discovery-only cross-validation before an untouched
-    later-era or stable-hash holdout is evaluated.
+<hr class="bsl-about-rule">
 
-    **Step 6 validation suite:** a fixed 50-configuration battery checks arrival horizons 1–5,
-    first-MiLB-season checkpoints 1–5, role splits, Success, and Stick with the later-era holdout.
-    The suite reports generalization, probability calibration, lift, cohort resolution, and feature
-    stability. Holdout comparisons are diagnostic and should not be repeatedly optimized against. Arrival horizons are available from 1 through
-    5 years. Single-player projections can freeze a player after any of the first 1 through 5
-    observed MiLB seasons; if the player's historical outcome is already known, that player is
-    removed from model fitting before being projected. Follow-up is career-aware: players whose
-    affiliated careers have explicitly ended can resolve as negatives before a nominal 3- or
-    5-year clock expires; only genuinely present-truncated open careers remain unresolved.
+### Development
+The platform is built using Python, DuckDB, Streamlit, Pandas, NumPy and Altair, with tools for querying historical baseball data, constructing custom statistics and developing predictive models.
 
-    **Promotion recovery:** MiLB and MLB Recovery Game use a trailing **5-game**
-    relative-performance window, so game 5 is the earliest evaluable recovery point.
-    Promotion Drop remains a first-10 measure and Adaptation Gain remains games 31–40
-    minus games 1–10; those are intentionally separate development signals.
+<hr class="bsl-about-rule">
 
-    **Threshold rookie season:** remains the first season in which cumulative career
-    AB exceeds 130, when prior AB history is sufficiently complete. This is not yet
-    the full MLB rookie-rule implementation.
+### Original Statistics
+BaseballStatLab includes original ORI (Offensive Runs Index) and DRI (Defensive Runs Index) metrics designed to quantify individual player contributions to scoring and run prevention.
 
-    **Season windows:** pitching, fielding, position, team, and game-context variables
-    are available across arbitrary season windows. Exact game-number windows remain
-    batting-only until play/game-level multi-domain aggregation is added.
+ORI minus the opposing team's Mistake DRI is designed to equal the total number of runs scored by a team in a game, allowing responsibility for those runs to be attributed to individual players.
 
-    **Game Explorer:** MLB searches use the local Retrosheet game/box-score tables and can
-    show inning-by-inning team scoring from `teamstats`. MiLB searches use the local
-    `milb_games` and flattened `milb_player_games` records, derive final team scores from
-    summed player batting runs when game-level scores are absent, and require at least one
-    stored player-game row so schedule-only/unplayed MiLB records are excluded without
-    being deleted. When `data/plays/plays.duckdb` is installed, MLB opened-game details
-    include Retrosheet event-by-event parsed play-by-play; otherwise the rest of the MLB
-    explorer continues to work normally. The MiLB build does not retain the discarded raw
-    API boxscore payloads.
+The platform also supports custom statistical formulas, predictive modeling and automated statistical discovery. Custom statistics are saved for the current browser session.
 
-    **Missing historical components:** a stat that uses a Retrosheet component with
-    known missing rows is returned as unavailable rather than silently treating the
-    missing value as zero.
+<hr class="bsl-about-rule">
 
-    **Predictive quality:** the manual comparison uses five-fold held-out-player linear prediction.
-    The Longevity Predictor now includes discovery-only ingredient ablation diagnostics and a
-    discovery-only simplifier, so the untouched holdout is not used to decide which terms survive.
-    The Automated Predictor Finder goes further: it selects candidate formulas/models on discovery
-    players and reports the winning structure on a separate untouched validation set. Neither is a
-    guarantee of future performance, and predictor/target overlap can still create leakage.
+### Minor League Baseball
+I also developed predictive models and search tools using Minor League Baseball (MiLB) data, including tools for evaluating prospect development and predicting future MLB performance. Due to restrictions on public use and redistribution of the underlying data, these tools are not available in the online version.
 
-    **Weather/context caution:** Retrosheet historical game-context fields are much
-    less complete than core box-score statistics. Treat early-era temperature,
-    attendance, wind, and similar context results cautiously.
-    """
-        )
+<hr class="bsl-about-rule">
 
-    st.divider()
-    st.caption(
-        f"Six-file core MLB database: {len(MASTER_COLUMNS):,} unified player-season columns available. "
-        + ("Retrosheet plays database installed. " if PLAYS_DB_PATH.exists() else "Retrosheet plays database not installed. ")
-        + "MiLB development and Game Explorer data are read from the separate local MiLB DuckDB when available."
-    )
+### Data Sources & Coverage
+MLB historical data is sourced from [Retrosheet](https://www.retrosheet.org/), including player and team statistics, game results, box scores and play-by-play records. The database covers MLB seasons {MIN_YEAR}–{MAX_YEAR}. Historical data availability varies by season and statistic.
+
+{notice}
+
+<hr class="bsl-about-rule">
+
+### About the Developer
+I'm Ari Stockwell, a Statistics student in Columbia College at Columbia University with a particular interest in sports analytics and statistical modeling.
+
+[Personal Website](https://aristockwell.com) · [Résumé](https://aristockwell.com/cv)
+""", unsafe_allow_html=True)
 
 
 # =====================================================================
@@ -37561,78 +37630,9 @@ def _game_prospect_auction():
 
 
 def baseball_games_ui():
-    st.header("🎮 Baseball Games")
-    st.caption(
-        "Three active games generated from the Retrosheet database. "
-        "They are designed so you can play with little or no baseball knowledge."
-    )
+    st.title("Baseball Games")
+    st.caption("Baseball trivia and statistical games.")
 
-    overview = st.columns(5)
-    overview[0].metric(
-        "Active games",
-        "3",
-    )
-    overview[1].metric(
-        "MLB seasons",
-        f"{MIN_YEAR}–{MAX_YEAR}",
-    )
-
-    milb_path = _games_milb_path()
-    if milb_path is not None:
-        try:
-            mcon = duckdb.connect(
-                str(milb_path),
-                read_only=True,
-            )
-            milb_players = int(
-                mcon.execute(
-                    "SELECT COUNT(*) FROM milb_players"
-                ).fetchone()[0]
-            )
-            milb_games = int(
-                mcon.execute(
-                    "SELECT COUNT(*) FROM milb_games"
-                ).fetchone()[0]
-            )
-            mcon.close()
-            overview[2].metric(
-                "MiLB players",
-                f"{milb_players:,}",
-            )
-            overview[3].metric(
-                "MiLB games",
-                f"{milb_games:,}",
-            )
-        except Exception:
-            overview[2].metric(
-                "MiLB",
-                "Available",
-            )
-            overview[3].metric(
-                "Prospect games",
-                "Enabled",
-            )
-    else:
-        overview[2].metric(
-            "MiLB",
-            "Unavailable",
-        )
-        overview[3].metric(
-            "Prospect games",
-            "Disabled",
-        )
-
-    overview[4].metric(
-        "Knowledge needed",
-        "Minimal",
-    )
-
-    st.divider()
-
-    # Streamlit executes the body of collapsed expanders, so the old arcade
-    # rendered all five games (and built several large cached datasets) on every
-    # visit. A single picker makes the page genuinely lazy: only the chosen game
-    # does any game-specific work.
     game_options = {
         "Choose a game…": None,
         "⬆️⬇️ Higher or Lower": _game_higher_lower,
@@ -37646,25 +37646,35 @@ def baseball_games_ui():
     )
     selected_game_fn = game_options[selected_game]
     if selected_game_fn is None:
-        st.info("Choose a game above. No game dataset is loaded until you select one.")
+        st.info("Select a game to begin.")
     else:
         selected_game_fn()
 
-    st.divider()
 
-    with st.expander(
-        "🪑 On the bench / possible future revamps",
-        expanded=False,
-    ):
-        st.markdown(
-            "**Build the Best Career** — removed from the active arcade for now. "
-            "The concept is saved for a future redesign rather than being discarded."
-        )
 
-    st.caption(
-        "Game rounds are generated locally from BaseballStatLab's stored data. "
-        "No live web lookup is required to play."
-    )
-
-with main_tabs[1]:
+if page == "Baseball Games":
     baseball_games_ui()
+
+
+with st.container(key="bsl_footer"):
+    st.markdown("""
+<style>
+.st-key-bsl_footer {border-top:1px solid #d7d6ce; padding-top:12px; margin-top:32px;}
+.st-key-bsl_footer [data-testid="stHorizontalBlock"] {gap:8px !important; align-items:baseline !important; flex-wrap:wrap !important;}
+.st-key-bsl_footer [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {flex:0 0 auto !important; width:auto !important; min-width:0 !important; align-self:baseline !important;}
+.st-key-bsl_footer [data-testid="stColumn"] [data-testid="stVerticalBlock"] {gap:0 !important; padding:0 !important;}
+.st-key-bsl_footer [data-testid="stMarkdownContainer"] p {font-size:.85rem !important; line-height:24px !important; color:#53606a; margin:0 !important; padding:0 !important;}
+.st-key-bsl_footer a {color:#466653; text-decoration:underline solid !important; text-underline-offset:2px;}
+.st-key-bsl_footer_data {height:24px !important; padding:0 !important; margin:0 !important;}
+.st-key-bsl_footer_data [data-testid="stButton"] {height:24px !important; padding:0 !important; margin:0 !important;}
+.st-key-bsl_footer_data button {display:block !important; background:transparent !important; border:0 !important; padding:0 !important; margin:0 !important; min-height:24px !important; height:24px !important; box-shadow:none !important; color:#466653 !important; text-decoration:none !important;}
+.st-key-bsl_footer_data button [data-testid="stMarkdownContainer"], .st-key-bsl_footer_data button p {display:block !important; margin:0 !important; padding:0 !important; font-size:.85rem !important; line-height:24px !important; font-weight:400 !important; color:#466653 !important; text-decoration:none !important;}
+.st-key-bsl_footer_data button [data-testid="stMarkdownContainer"] p {text-decoration-line:underline !important; text-decoration-style:solid !important; text-underline-offset:2px;}
+.st-key-bsl_footer_data button:hover {color:#23384e !important;}
+</style>
+""", unsafe_allow_html=True)
+    footer_text, footer_data = st.columns([1, 1], vertical_alignment="top")
+    with footer_text:
+        st.markdown('Made by Ari Stockwell &nbsp;·&nbsp; <a href="https://aristockwell.com" target="_blank">Personal Website</a> &nbsp;·', unsafe_allow_html=True)
+    with footer_data:
+        st.button("Data: Retrosheet", key="bsl_footer_data", on_click=_bsl_navigate, args=("About",))
